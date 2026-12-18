@@ -18,6 +18,7 @@ jobs:
           java-version: '21'
           cache: 'gradle'
       - run: chmod +x ./gradlew
+      - run: git describe --tags >/dev/null 2>&1 || git tag -f v5.5.0 HEAD~1 2>/dev/null || git tag -f v5.5.0 HEAD
       - run: ./gradlew :bukkit:loader:shadowJar --no-daemon
       - id: rel
         run: |
